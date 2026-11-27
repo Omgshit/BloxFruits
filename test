@@ -2343,37 +2343,54 @@ end
 	 	end
 	end)
 
-  task.spawn(function()
+ task.spawn(function()
     local SpawnLocations = Module.SpawnLocations
     local EnemyLocations = Module.EnemyLocations
     local SpawnCache = {}
+
     local function NewIslandAdded(Island)
         if Island.Name:find("Island") then
             Cached.RaidIsland = nil
         end
     end
+
     local function UpdateEnemy(EnemyName)
         local Positions = {}
         local LastSpawn
+
         for Part, Name in pairs(SpawnCache) do
-            if Part.Parent and Name == EnemyName then
+            if Name == EnemyName and Part.Parent then
                 table.insert(Positions, Part.CFrame + Vector3.new(0, 25, 0))
                 LastSpawn = Part
-            else
-                SpawnCache[Part] = nil
             end
         end
-        if #Positions > 0 then
-            SpawnLocations[EnemyName] = LastSpawn
-            EnemyLocations[EnemyName] = Positions
-        else
-            SpawnLocations[EnemyName] = nil
-            EnemyLocations[EnemyName] = nil
-        end
+
+        SpawnLocations[EnemyName] = LastSpawn
+        EnemyLocations[EnemyName] = #Positions > 0 and Positions or nil
     end
-    local function NewSpawn(Part) if not Part or not Part:IsA("BasePart") then return end local EnemyName = GetEnemyName(Part.Name) if not EnemyName or EnemyName == "" then return end SpawnCache[Part] = EnemyName UpdateEnemy(EnemyName) end
-    local function RemoveSpawn(Part) local EnemyName = SpawnCache[Part] if not EnemyName then return end SpawnCache[Part] = nil UpdateEnemy(EnemyName) end
-    for _, Spawn in ipairs(EnemySpawns:GetChildren()) do NewSpawn(Spawn) end
+
+    local function NewSpawn(Part)
+        if not Part:IsA("BasePart") then return end
+
+        local EnemyName = GetEnemyName(Part.Name)
+        if not EnemyName or EnemyName == "" then return end
+
+        SpawnCache[Part] = EnemyName
+        UpdateEnemy(EnemyName)
+    end
+
+    local function RemoveSpawn(Part)
+        local EnemyName = SpawnCache[Part]
+        if not EnemyName then return end
+
+        SpawnCache[Part] = nil
+        UpdateEnemy(EnemyName)
+    end
+
+    for _, Spawn in ipairs(EnemySpawns:GetChildren()) do
+        NewSpawn(Spawn)
+    end
+
     table.insert(Connections, EnemySpawns.ChildAdded:Connect(NewSpawn))
     table.insert(Connections, EnemySpawns.ChildRemoved:Connect(RemoveSpawn))
     table.insert(Connections, Locations.ChildAdded:Connect(NewIslandAdded))
