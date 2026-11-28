@@ -1587,7 +1587,7 @@ end)()
 					MaxOverheat = 3,
 					Cooldown = 0,
 					TotalOverheat = 0,
-					Distance = 200,
+					Distance = 250,
 					Shooting = false
 				}
 			},
