@@ -225,11 +225,11 @@ local Signal = {} do
 	})
 end
 
-if table.find({2753915549, 85211729168715, 113741252407134, 114279672983750}, game.PlaceId) then
+if workspace:GetAttribute("MAP") == "Sea1" then
     SeaId = 1
-elseif table.find({4442272183, 79091703265657}, game.PlaceId) then
+elseif workspace:GetAttribute("MAP") == "Sea2" then
     SeaId = 2
-elseif table.find({7449423635, 100117331123089}, game.PlaceId) then
+elseif workspace:GetAttribute("MAP") == "Sea3" then
     SeaId = 3
 end
 
