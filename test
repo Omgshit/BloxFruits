@@ -1165,19 +1165,16 @@ Module.Enemies = (function()
 		end
 
        local function New(list, NewEnemy)
-	if not NewEnemy or not NewEnemy.Parent then return end
-	local Index = table.find(list, NewEnemy)
-	local Humanoid = NewEnemy:FindFirstChild("Humanoid")
-	if not Humanoid or Humanoid.ClassName ~= "Humanoid" or Humanoid.Health <= 0 then
-		if Index then
-			table.remove(list, Index)
+			if table.find(list, NewEnemy) then return end
+			
+			local Humanoid = NewEnemy:WaitForChild("Humanoid")
+			
+			if Humanoid and Humanoid.ClassName == "Humanoid" and Humanoid.Health > 0 then
+				table.insert(list, NewEnemy)
+               else
+              table.remove(list, table.find(list, NewEnemy))
+			end
 		end
-		return
-	end
-	if not Index then
-		table.insert(list, NewEnemy)
-	end
-end
 		
 		local function NewEnemyAdded(Enemy)
 			local EnemyName = Enemy.Name
