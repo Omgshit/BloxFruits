@@ -1164,15 +1164,13 @@ Module.Enemies = (function()
 			AlignPosition.Attachment0 = Attachment
 		end
 
-       local function New(list, NewEnemy)
-			if table.find(list, NewEnemy) then return end
-			
+       local function New(list, NewEnemy)			
 			local Humanoid = NewEnemy:WaitForChild("Humanoid")
 			
 			if Humanoid and Humanoid.ClassName == "Humanoid" and Humanoid.Health > 0 then
 				table.insert(list, NewEnemy)
-               else
-              table.remove(list, table.find(list, NewEnemy))
+				Humanoid.Died:Wait()
+				table.remove(list, table.find(list, NewEnemy))
 			end
 		end
 		
