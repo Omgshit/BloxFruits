@@ -811,8 +811,7 @@ end
 	end
 
 	function Module.Rejoin()
-		 local ServerBrowser = ReplicatedStorage.__ServerBrowser 
-         task.spawn(ServerBrowser.InvokeServer, ServerBrowser, "teleport", game.JobId)
+         ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId) 
 	end
 
    function Module:ServerHop()
