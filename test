@@ -1840,9 +1840,18 @@ end)()
 		function FastAttack:UseFruitM1(Character: Character, Equipped: Tool, Combo: number): (nil)
 			local MyPosition = Character.Humanoid.RootPart.Position
 			local _Enemies = Enemies:GetChildren()
+			local _SeaBeasts = workspace.SeaBeasts:GetChildren()
 			
 			for i = 1, #_Enemies do
 				local Enemy = _Enemies[i]
+				local RootPart = IsAlive(Enemy) and Enemy.PrimaryPart
+				
+				if RootPart and (RootPart.Position - MyPosition).Magnitude <= 55 then
+					Equipped.LeftClickRemote:FireServer((RootPart.Position - MyPosition).Unit, Combo)
+				end
+			end
+			for i = 1, #_SeaBeasts do
+				local Enemy = _SeaBeasts[i]
 				local RootPart = IsAlive(Enemy) and Enemy.PrimaryPart
 				
 				if RootPart and (RootPart.Position - MyPosition).Magnitude <= 55 then
