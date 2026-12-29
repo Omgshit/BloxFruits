@@ -811,7 +811,7 @@ end
 	end
 
 	function Module.Rejoin()
-         ReplicatedStorage.__ServerBrowser:InvokeServer("teleport", game.JobId) 
+         game.ReplicatedStorage.Remotes.DoRejoin:FireServer()
 	end
 
    function Module:ServerHop()
